@@ -1,0 +1,562 @@
+/* styles/MyRoadmaps.css
+   Styles for the My Roadmaps page.
+   Uses the same colour tokens and patterns as Dashboard.css for consistency. */
+
+/* Dark theme overrides to match landing page */
+.rm-page {
+  background: #0f172a !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.rm-page::before,
+.rm-page::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  filter: blur(60px);
+}
+
+.rm-page::before {
+  left: -10%;
+  top: -10%;
+  width: 30rem;
+  height: 30rem;
+  background: radial-gradient(circle at 30% 30%, rgba(99,102,241,0.12), transparent 35%);
+}
+
+.rm-page::after {
+  right: -10%;
+  bottom: -10%;
+  width: 24rem;
+  height: 24rem;
+  background: radial-gradient(circle at 70% 70%, rgba(139,92,246,0.10), transparent 35%);
+}
+
+.rm-container {
+  position: relative !important;
+  z-index: 1;
+}
+
+.rm-header,
+.rm-title,
+.rm-subtitle,
+.rm-empty h2,
+.rm-empty p,
+.rm-card-role,
+.rm-card-date,
+.rm-card-skills,
+.rm-skills-label,
+.rm-modal-header h2,
+.rm-modal-form label,
+.rm-modal-form input,
+.rm-count,
+.rm-success,
+.rm-error {
+  color: #e6eef8 !important;
+}
+
+.rm-card,
+.rm-modal,
+.rm-empty,
+.rm-success,
+.rm-error,
+.rm-card-text,
+.rm-card-text-wrapper,
+.rm-modal-form input {
+  background: rgba(15,23,42,0.8) !important;
+  border-color: rgba(255,255,255,0.05) !important;
+  box-shadow: 0 40px 90px rgba(2,6,23,0.7) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+.rm-count {
+  background: rgba(99,102,241,0.16) !important;
+  color: #c7b7ff !important;
+}
+
+.rm-card-text {
+  color: #cbd5e1 !important;
+}
+
+.rm-level-badge {
+  color: #e6eef8 !important;
+}
+
+.rm-empty-btn,
+.rm-toggle-btn,
+.rm-delete-btn,
+.rm-edit-btn,
+.rm-modal-save,
+.rm-modal-cancel {
+  background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+.rm-toggle-btn:hover,
+.rm-delete-btn:hover,
+.rm-edit-btn:hover,
+.rm-modal-save:hover,
+.rm-modal-cancel:hover,
+.rm-empty-btn:hover {
+  filter: brightness(1.05) !important;
+}
+
+.rm-card:hover {
+  box-shadow: 0 45px 100px rgba(2,6,23,0.8) !important;
+}
+
+.rm-modal-close {
+  background: rgba(255,255,255,0.05) !important;
+  color: #e6eef8 !important;
+}
+
+/* ── Page wrapper ─────────────────────────────────────────────────────────── */
+.rm-page {
+  min-height: 100vh;
+  background: #f9fafb;
+  padding: 2rem 1rem;
+}
+
+.rm-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── Page header ──────────────────────────────────────────────────────────── */
+.rm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.rm-title {
+  font-size: 2rem;
+  color: #1f2937;
+  margin-bottom: 0.25rem;
+}
+
+.rm-subtitle {
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+/* Pill showing total roadmap count */
+.rm-count {
+  background: #eef2ff;
+  color: #6366f1;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  align-self: center;
+}
+
+/* ── Loading state ────────────────────────────────────────────────────────── */
+.rm-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 4rem 0;
+  color: #6b7280;
+}
+
+.rm-spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── Error state ──────────────────────────────────────────────────────────── */
+.rm-error {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.95rem;
+}
+
+.rm-error-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.rm-success {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  border-radius: 12px;
+  padding: 1.1rem 1.5rem;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.rm-success-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+/* ── Empty state ──────────────────────────────────────────────────────────── */
+.rm-empty {
+  text-align: center;
+  padding: 5rem 2rem;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.rm-empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.rm-empty h2 {
+  font-size: 1.5rem;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.rm-empty p {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.rm-empty-btn {
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.rm-empty-btn:hover {
+  background: #4f46e5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+}
+
+/* ── Cards grid ───────────────────────────────────────────────────────────── */
+.rm-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Individual card ──────────────────────────────────────────────────────── */
+.rm-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.3s;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.rm-card:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  transform: translateY(-3px);
+}
+
+/* Thin coloured bar at the top of each card — uses the CSS variable set inline */
+.rm-card-bar {
+  height: 5px;
+  background: var(--rm-accent, #6366f1);
+}
+
+.rm-card-body {
+  padding: 1.5rem 2rem 1.75rem;
+}
+
+/* Header row: role title + date */
+.rm-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.875rem;
+  flex-wrap: wrap;
+}
+
+.rm-card-role {
+  font-size: 1.25rem;
+  color: #1f2937;
+  font-weight: 700;
+  margin: 0;
+}
+
+.rm-card-date {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  white-space: nowrap;
+}
+
+/* Meta row: level badge + skills */
+.rm-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.rm-level-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.rm-card-skills {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin: 0;
+}
+
+.rm-skills-label {
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Roadmap text — collapsed by default, expands on toggle */
+.rm-card-text-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.rm-card-text-wrapper--open {
+  /* Large enough to show any roadmap without cutting off */
+  max-height: 2000px;
+}
+
+.rm-card-text {
+  white-space: pre-wrap;       /* respects newlines from the AI output */
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #374151;
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid #e5e7eb;
+}
+
+/* Toggle button */
+.rm-toggle-btn {
+  background: transparent;
+  border: 2px solid;           /* colour set inline via JS */
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.rm-toggle-btn:hover {
+  opacity: 0.75;
+}
+
+.rm-card-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.rm-delete-btn {
+  background: #fff;
+  color: #dc2626;
+  border: 2px solid #fecaca;
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.rm-delete-btn:hover {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.rm-edit-btn {
+  background: #fff;
+  color: #1d4ed8;
+  border: 2px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.rm-edit-btn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.rm-toggle-btn:disabled,
+.rm-delete-btn:disabled,
+.rm-edit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.rm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.rm-modal {
+  width: min(100%, 520px);
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.25);
+  padding: 1.5rem;
+  animation: fadeInUp 0.25s ease-out;
+}
+
+.rm-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.rm-modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #111827;
+}
+
+.rm-modal-close {
+  border: none;
+  background: #f3f4f6;
+  color: #111827;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rm-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.rm-modal-form label {
+  font-weight: 600;
+  color: #374151;
+}
+
+.rm-modal-form input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  outline: none;
+}
+
+.rm-modal-form input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.rm-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.rm-modal-cancel,
+.rm-modal-save {
+  border: none;
+  border-radius: 10px;
+  padding: 0.8rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rm-modal-cancel {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.rm-modal-save {
+  background: #6366f1;
+  color: #fff;
+}
+
+.rm-modal-save:hover {
+  background: #4f46e5;
+}
+
+.rm-modal-cancel:disabled,
+.rm-modal-save:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ── Animations ───────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .rm-card-body    { padding: 1.25rem; }
+  .rm-card-header  { flex-direction: column; gap: 0.25rem; }
+  .rm-title        { font-size: 1.5rem; }
+  .rm-header       { flex-direction: column; gap: 0.75rem; }
+  .rm-card-actions { width: 100%; }
+  .rm-card-actions button { flex: 1 1 0; }
+  .rm-modal-actions { flex-direction: column; }
+  .rm-modal-cancel,
+  .rm-modal-save { width: 100%; }
+}
